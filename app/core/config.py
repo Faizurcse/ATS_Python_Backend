@@ -11,7 +11,8 @@ class Settings:
     UPLOAD_DIR: str = "uploads"
     MAX_FILE_SIZE: int = 10 * 1024 * 1024  # 10MB
     ALLOWED_EXTENSIONS: List[str] = [
-        ".pdf", ".docx", ".doc", ".txt", ".rtf"
+        ".pdf", ".docx", ".doc", ".txt", ".rtf",
+        ".png", ".jpg", ".jpeg", ".webp"
     ]
     
     # Database Settings

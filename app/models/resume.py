@@ -53,6 +53,7 @@ class ResumeData(BaseModel):
     education: Optional[List[str]] = None    # FastAPI: Optional list for education
     experience: Optional[List[str]] = None   # FastAPI: Optional list for experience
     projects: Optional[List[str]] = None     # FastAPI: Optional list for projects
+    years_experience: Optional[str] = None   # FastAPI: Optional string for years of experience (e.g., "2 months", "1 year", "3 years")
     
     # =============================================================================
     # 🛠️ SKILLS & TECHNOLOGIES FIELDS

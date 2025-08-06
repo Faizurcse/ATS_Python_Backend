@@ -18,13 +18,14 @@ from app.parser_utils import (
 )
 from app.database import insert_resume_data
 from app.core.config import settings
+from app.ocr_parser import extract_text_from_file as ocr_extract_text_from_file
 
 # =============================================================================
 # 📄 DOCUMENT PROCESSING LIBRARIES
 # =============================================================================
 # These libraries handle different file formats for text extraction
 import PyPDF2  # For PDF text extraction
-import docx2txt  # For DOCX/DOC text extraction
+import docx2txt
 
 class ResumeParserService:
     
@@ -59,24 +60,43 @@ class ResumeParserService:
         try:
             file_ext = Path(file_path).suffix.lower()
             
-            if file_ext == '.pdf':
-                # =============================================================================
-                # 📄 PDF PROCESSING (Document Processing)
-                # =============================================================================
-                # Uses PyPDF2 library to extract text from PDF files
+            # =============================================================================
+            # 🖼️ COMPUTER VISION: IMAGE PROCESSING WITH OCR
+            # =============================================================================
+            # Use OCR for image files (PNG, JPG, JPEG, WEBP)
+            if file_ext in ['.png', '.jpg', '.jpeg', '.webp']:
+                return ocr_extract_text_from_file(file_path)
+            
+            # =============================================================================
+            # 📄 DOCUMENT PROCESSING: PDF FILES
+            # =============================================================================
+            elif file_ext == '.pdf':
                 return self._extract_text_from_pdf(file_path)
+            
+            # =============================================================================
+            # 📝 DOCUMENT PROCESSING: DOCX FILES
+            # =============================================================================
             elif file_ext == '.docx':
-                # =============================================================================
-                # 📝 DOCX PROCESSING (Document Processing)
-                # =============================================================================
-                # Uses docx2txt library to extract text from DOCX files
                 return self._extract_text_from_docx(file_path)
+            
+            # =============================================================================
+            # 📄 DOCUMENT PROCESSING: DOC FILES
+            # =============================================================================
+            elif file_ext == '.doc':
+                return self._extract_text_from_doc(file_path)
+            
+            # =============================================================================
+            # 📄 TXT PROCESSING (Direct Text Reading)
+            # =============================================================================
             elif file_ext == '.txt':
-                # =============================================================================
-                # 📄 TXT PROCESSING (Direct Text Reading)
-                # =============================================================================
-                # Direct text file reading
                 return self._extract_text_from_txt(file_path)
+            
+            # =============================================================================
+            # 📄 RTF PROCESSING
+            # =============================================================================
+            elif file_ext == '.rtf':
+                return self._extract_text_from_rtf(file_path)
+            
             else:
                 raise ValueError(f"Unsupported file type: {file_ext}")
                 
@@ -116,6 +136,19 @@ class ResumeParserService:
         except Exception as e:
             raise Exception(f"Error extracting text from DOCX: {str(e)}")
     
+    def _extract_text_from_doc(self, file_path: str) -> str:
+        """
+        DOC Text Extraction using docx2txt
+        
+        Document Processing:
+        - Reads Microsoft Word document structure
+        - Extracts text while preserving formatting
+        """
+        try:
+            return docx2txt.process(file_path)
+        except Exception as e:
+            raise Exception(f"Error extracting text from DOC: {str(e)}")
+    
     def _extract_text_from_txt(self, file_path: str) -> str:
         """
         TXT File Reading
@@ -129,6 +162,26 @@ class ResumeParserService:
                 return f.read()
         except Exception as e:
             raise Exception(f"Error reading TXT file: {str(e)}")
+    
+    def _extract_text_from_rtf(self, file_path: str) -> str:
+        """
+        RTF File Reading
+        
+        Rich Text Format processing:
+        - Basic RTF text extraction
+        - Removes RTF formatting tags
+        """
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+                # Basic RTF tag removal (simplified)
+                import re
+                # Remove RTF control words and braces
+                text = re.sub(r'\\[a-z]+\d*', '', content)
+                text = re.sub(r'[{}]', '', text)
+                return text
+        except Exception as e:
+            raise Exception(f"Error reading RTF file: {str(e)}")
     
     # =============================================================================
     # 🧠 NLP (NATURAL LANGUAGE PROCESSING) INTEGRATION
@@ -204,7 +257,7 @@ class ResumeParserService:
             # Store the NLP processed data in database
             insert_resume_data(
                 name, email, phone, projects, education, languages, hobbies,
-                experience, company, text, technical_skills, non_technical_skills,
+                experience, company, text, technical_skills, non_technical_skills, 
                 computer_languages, filename
             )
             

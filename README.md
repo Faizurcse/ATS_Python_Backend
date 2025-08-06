@@ -270,8 +270,8 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 ### **Access the AI API**
-- **Health Check**: `http://localhost:8000/health`
-- **AI API Documentation**: `http://localhost:8000/docs`
+- **Health Check**: `http://`http://localhost:8000/docslocalhost:8000/health`
+- **AI API Documentation**: `
 - **Alternative AI Docs**: `http://localhost:8000/redoc`
 
 ## 📡 AI API Endpoints
@@ -307,6 +307,7 @@ POST /api/v1/upload
     "phone": "+1-555-123-4567",
     "education": "Bachelor of Science in Computer Science...",
     "experience": "Software Engineer at Tech Corp...",
+    "years_experience": "3 months",
     "technical_skills": "Python, JavaScript, SQL, FastAPI...",
     "computer_languages": "Python, JavaScript, SQL...",
     "languages": "English (Native), Spanish (Intermediate)",
@@ -377,6 +378,7 @@ Raw Text → AI Regex Patterns → AI Structured Data → AI JSON Response
 | DOCX | AI document parsing | python-docx |
 | DOC | AI text extraction | docx2txt |
 | TXT | AI direct reading | Built-in |
+| RTF | AI text extraction | Built-in |
 | PNG/JPG/JPEG/WEBP | AI OCR processing | OpenCV + Tesseract |
 
 ### **AI Data Extraction Patterns**
@@ -416,7 +418,7 @@ MAX_FILE_SIZE=10485760  # 10MB
 ```
 ```json
 {
-  "detail": "AI: Invalid file type. Allowed types: .pdf, .docx, .doc, .txt, .rtf"
+  "detail": "AI: Invalid file type. Allowed types: .pdf, .docx, .doc, .txt, .rtf, .png, .jpg, .jpeg, .webp"
 }
 ```
 ```json

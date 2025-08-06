@@ -36,7 +36,7 @@ async def upload_resume(
     - NLP (Natural Language Processing) for text extraction
     - Document processing for PDF/DOCX files
     
-    Supports: PDF, DOCX, DOC, TXT, RTF files
+    Supports: PDF, DOCX, DOC, TXT, RTF, PNG, JPG, JPEG, WEBP files
     """
     try:
         # =============================================================================

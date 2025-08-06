@@ -43,18 +43,18 @@ def init_db():
             name TEXT,
             email TEXT,
             phone TEXT,
-            projects TEXT,
             education TEXT,
-            languages TEXT,
-            hobbies TEXT,
             experience TEXT,
             company TEXT,
-            resume_text TEXT,
-            filename TEXT,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            projects TEXT,
             technical_skills TEXT,
             non_technical_skills TEXT,
-            computer_languages TEXT
+            computer_languages TEXT,
+            languages TEXT,
+            hobbies TEXT,
+            resume_text TEXT,
+            filename TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     ''')
 
@@ -74,8 +74,8 @@ def insert_resume_data(name, email, phone, projects, education, languages, hobbi
     )
     cur = conn.cursor()
     cur.execute(
-        "INSERT INTO resumes_parsed (name, email, phone, projects, education, languages, hobbies, experience, company, resume_text, technical_skills, non_technical_skills, computer_languages, filename) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
-        (name, email, phone, projects, education, languages, hobbies, experience, company, resume_text, technical_skills, non_technical_skills, computer_languages, filename)
+        "INSERT INTO resumes_parsed (name, email, phone, education, experience, company, projects, technical_skills, non_technical_skills, computer_languages, languages, hobbies, resume_text, filename) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+        (name, email, phone, education, experience, company, projects, technical_skills, non_technical_skills, computer_languages, languages, hobbies, resume_text, filename)
     )
     conn.commit()
     cur.close()
