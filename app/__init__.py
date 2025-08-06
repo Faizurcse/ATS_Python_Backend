@@ -1,0 +1,1 @@
+# FastAPI Resume Parser Application 
